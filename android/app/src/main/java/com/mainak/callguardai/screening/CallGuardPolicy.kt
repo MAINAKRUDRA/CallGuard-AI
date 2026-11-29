@@ -6,7 +6,6 @@ import com.mainak.callguardai.data.SecureRuleStore
 import java.util.Locale
 
 enum class ScreeningAction { ALLOW, SILENCE, REJECT }
-data class ScreeningDecision(val action: ScreeningAction, val reason: String, val matchedRule: String? = null)
 
 object CallGuardPolicy {
     private const val SETTINGS = "callguard_settings"
