@@ -26,11 +26,13 @@ Android-first call screening and personal call management.
 
 ## Spam screening behaviour
 
-- The encrypted local block list is the device's user-maintained spam list. Adding a number to Block causes Android CallScreeningService to reject it before it rings; removing the rule restores normal screening.
+- The encrypted local block list is a personal, device-only list. Adding a number to Block causes Android CallScreeningService to reject it before it rings; removing the rule restores normal screening.
+- Screening decisions carry a machine-readable source and confidence band. India designated 140/1600/1601 series are not automatically classified as spam; only a user's explicit device-local choice may affect that individual device, subject to applicable rules.
 - Explicit allow/VIP rules take precedence over the local spam list.
 - Unknown numbers remain allowed unless the user has explicitly blocked/reported them. This avoids disconnecting legitimate callers based only on an unverified or spoofable signal.
 - Android caller-number verification is a network-provided verification signal, not a Truecaller/Phone-app spam verdict. The app cannot read private spam labels from Truecaller or another dialer. No third-party label integration is claimed.
-- A future verified spam-feed integration can add corroborated reputation data, with VIP allow rules always taking precedence.
+- A future verified business/reputation layer requires opt-in ownership verification, lawful data sources, provenance, expiry, correction, appeals, moderation and India DLT integration where required. It is not enabled in this MVP.
+- No community UCC reporting, bulk phonebook upload, private-person reverse lookup or third-party spam-label scraping is included.
 
 ## Technical baseline
 
@@ -101,7 +103,7 @@ Never commit API keys, signing credentials, real call records, contact exports, 
 - [ ] Configure and verify production signing secrets outside source control
 - [ ] Explicit owner approval before merge or release
 
-See [Phase 2 security hardening](docs/PHASE_2_SECURITY_HARDENING.md) for implementation details and the physical-device test matrix.
+See [Phase 2 security hardening](docs/PHASE_2_SECURITY_HARDENING.md) for implementation details and the physical-device test matrix. See [Truecaller-style blueprint status](docs/TRUECALLER_STYLE_BLUEPRINT_STATUS.md) for implemented scope, legal safeguards, and remaining identity/reputation/assistant phases.
 
 ### Phase 3 — product reliability and usability
 

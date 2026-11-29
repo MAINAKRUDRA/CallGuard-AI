@@ -6,7 +6,6 @@ import com.mainak.callguardai.data.SecureRuleStore
 import java.util.Locale
 
 enum class ScreeningAction { ALLOW, SILENCE, REJECT }
-data class ScreeningDecision(val action: ScreeningAction, val reason: String, val matchedRule: String? = null)
 
 object CallGuardPolicy {
     private const val SETTINGS = "callguard_settings"
@@ -33,7 +32,14 @@ object CallGuardPolicy {
             return CallRuleEvaluator.evaluate(null, emptySet(), emptySet())
         }
         val rules = SecureRuleStore(context)
-        return CallRuleEvaluator.evaluate(number, rules.allowed(), rules.blocked())
+        val region = selectedRegion(context)
+        val designatedSeries = IndiaNumberPolicy.isDesignatedSeries(number, region)
+        return CallRuleEvaluator.evaluate(
+            number,
+            rules.allowed(),
+            rules.blocked(),
+            isDesignatedSeries = designatedSeries
+        )
     }
 
     fun addAllow(context: Context, rawNumber: String): Boolean =
