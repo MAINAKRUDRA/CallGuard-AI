@@ -33,7 +33,14 @@ object CallGuardPolicy {
             return CallRuleEvaluator.evaluate(null, emptySet(), emptySet())
         }
         val rules = SecureRuleStore(context)
-        return CallRuleEvaluator.evaluate(number, rules.allowed(), rules.blocked())
+        val region = selectedRegion(context)
+        val designatedSeries = IndiaNumberPolicy.isDesignatedSeries(number, region)
+        return CallRuleEvaluator.evaluate(
+            number,
+            rules.allowed(),
+            rules.blocked(),
+            isDesignatedSeries = designatedSeries
+        )
     }
 
     fun addAllow(context: Context, rawNumber: String): Boolean =
